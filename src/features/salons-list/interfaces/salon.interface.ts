@@ -13,6 +13,7 @@ export interface UbicationSalon {
 export interface Salon {
     id: number;
     name: string;
+    description: string;
     service: Service[];
     location: UbicationSalon;
 }
