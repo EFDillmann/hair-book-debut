@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hand book",
-  description: "Prueba tecnica para postular al desarrollo de una app al estilo de hand book",
+  title: "HairBook Credits",
+  description: "Prueba tecnica para postular al desarrollo de una app al estilo de HairBook Credits",
 };
 
 export default function RootLayout({
