@@ -7,6 +7,7 @@ type SalonCardContextType = {
   description: string;
   services: Service[];
   location: UbicationSalon;
+  handleClick: () => void;
 } | null;
 
 const SalonCardContext = createContext<SalonCardContextType>(null);
@@ -22,14 +23,16 @@ export const useSalonCard = () => {
 type SalonCardProviderProps = {
   children: ReactNode;
   salon: Salon;
+  handleClick: () => void;
 };
 
-export const SalonCardProvider = ({ children, salon }: SalonCardProviderProps) => {
+export const SalonCardProvider = ({ children, salon, handleClick }: SalonCardProviderProps) => {
   const value = {
     name: salon.name,
     description: salon.description,
     services: salon.service,
     location: salon.location,
+    handleClick
   };
 
   return (

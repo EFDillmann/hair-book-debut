@@ -1,14 +1,23 @@
 'use client'
+import { useState } from 'react'
 
 import SalonCard from '@/features/common/components/SalonCard'
 import ListFilter from './ListFilter'
 
 import useSalonList from '../hooks/useSalonList'
 import { useFiltersStore } from '../store/filters.store'
+import { useBookingSalonStore } from '@/features/booking/store/booking-salon.store'
+
+import type { Salon } from '../interfaces/salon.interface'
+import BookingModal from '@/features/booking/components/BookingModal'
 
 const SalonsList = () => {
     const { page, setPage } = useFiltersStore();
     const { salons, loading, hasMore, error } = useSalonList();
+
+    const [isOpenModal, setIsOpenModal] = useState(false);
+
+    const { setSalon } = useBookingSalonStore();
 
     const prevPage = () => {
         if (page > 1) {
@@ -20,6 +29,15 @@ const SalonsList = () => {
         if (hasMore) {
             setPage(page + 1)
         }
+    }
+
+    const handleClick = (salon: Salon) => {
+        setSalon(salon);
+        setIsOpenModal(true);
+    }
+
+    const handleCloseModal = () => {
+        setIsOpenModal(false);
     }
 
     return (
@@ -34,18 +52,16 @@ const SalonsList = () => {
             
             <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {salons.map((salon, index) => {
-
-                    
                     return (
                         <li 
                             key={`${salon.id}-${index}`} 
-
                         >
-                            <SalonCard salon={salon}>
+                            <SalonCard salon={salon} handleClick={()=> handleClick(salon)}>
                                 <SalonCard.Name />
                                 <SalonCard.Description />
                                 <SalonCard.Services />
                                 <SalonCard.Location />
+                                <SalonCard.Button />
                             </SalonCard>
                         </li>
                     );
@@ -70,6 +86,8 @@ const SalonsList = () => {
                 <span>{page}</span> 
                 <button onClick={nextPage} disabled={!hasMore} className='px-4 py-2 border border-gray-300 rounded-md disabled:opacity-50 disabled:cursor-not-allowed'>Siguiente</button>
             </div>
+
+            <BookingModal isOpen={isOpenModal} onClose={handleCloseModal} />
         </div>
     )
 }

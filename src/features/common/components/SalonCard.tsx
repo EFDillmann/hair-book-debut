@@ -3,10 +3,10 @@ import { getServiceTranslation } from '../utils/serviceDictionary';
 
 import type { Salon } from '@/features/salons-list/interfaces/salon.interface';
 
-const SalonCard = ({ salon, children }: { salon: Salon; children: React.ReactNode }) => {
+const SalonCard = ({ salon, children, handleClick }: { salon: Salon; children: React.ReactNode; handleClick: () => void; }) => {
   return (
-    <SalonCardProvider salon={salon}>
-      <article className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] max-w-md w-full">
+    <SalonCardProvider salon={salon} handleClick={handleClick}>
+      <article className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl hover:scale-[1.02] w-full">
         {children}
       </article>
     </SalonCardProvider>
@@ -65,9 +65,18 @@ const SalonLocation = () => {
   );
 };
 
+const SalonButton = () => {
+  const { handleClick } = useSalonCard();
+
+  return (
+    <button onClick={handleClick} className='w-full bg-blue-500 text-white font-bold py-2 rounded-md'>Elegir</button>
+  )
+}
+
 SalonCard.Name = SalonName;
 SalonCard.Description = SalonDescription;
 SalonCard.Services = SalonServices;
 SalonCard.Location = SalonLocation;
+SalonCard.Button = SalonButton;
 
 export default SalonCard;

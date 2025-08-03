@@ -61,12 +61,12 @@ const ListFilter = () => {
   };
 
   return (
-    <div className="bg-white p-4 rounded-lg shadow-md mb-6">
+    <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md mb-6">
       <h2 className="text-xl font-semibold mb-4">Filtros</h2>
       
       <form onSubmit={handleFilterSubmit}>
         <div className="mb-4">
-          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1 dark:text-white">
             Nombre del salón
           </label>
           <input
@@ -81,7 +81,7 @@ const ListFilter = () => {
         </div>
 
         <div className="mb-4">
-          <label htmlFor="location" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="location" className="block text-sm font-medium text-gray-700 mb-1 dark:text-white">
             Ubicación
           </label>
           <input
@@ -96,7 +96,7 @@ const ListFilter = () => {
         </div>
 
         <div className="mb-4">
-          <p className="block text-sm font-medium text-gray-700 mb-2">Servicios</p>
+          <p className="block text-sm font-medium text-gray-700 mb-2 dark:text-white">Servicios</p>
           <div className="flex flex-wrap gap-2">
             {availableServices.map((serviceOption) => (
               <button
